@@ -4,5 +4,5 @@ export const person = {
   location: "quezon, philippines",
   email: "marklouie.dev@gmail.com",
   description:
-    "full stack developer from the philippines. i build web apps and open source tools with typescript, react, next.js, node, and rust.",
+    "Full stack developer from the Philippines. I build web apps and open source tools with TypeScript, React, Next.js, Node, and Rust.",
 } as const;

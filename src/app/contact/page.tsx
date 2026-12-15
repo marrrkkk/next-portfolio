@@ -5,12 +5,12 @@ import { SubPage } from "@/components/layout/subpage";
 import { person } from "@/lib/data/person";
 
 export const metadata: Metadata = {
-  title: "let's connect",
-  description: "let's talk about your next project.",
+  title: "Let's connect",
+  description: "Let's talk about your next project.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "let's connect · mark louie alvarez",
-    description: "let's talk about your next project.",
+    title: "Let's connect · Mark Louie Alvarez",
+    description: "Let's talk about your next project.",
     url: "/contact",
     siteName: "Mark Louie Alvarez",
     locale: "en_US",
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "let's connect · mark louie alvarez",
-    description: "let's talk about your next project.",
+    title: "Let's connect · Mark Louie Alvarez",
+    description: "Let's talk about your next project.",
     images: ["/ogimage-v2.jpg"],
     creator: "@marrrkkk__",
   },

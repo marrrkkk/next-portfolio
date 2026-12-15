@@ -48,7 +48,7 @@ const caveat = Caveat({
   preload: false,
 });
 
-const siteTitle = person.name.toLowerCase();
+const siteTitle = person.name;
 
 const jsonLd = {
   "@context": "https://schema.org",
