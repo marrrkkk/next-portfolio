@@ -21,7 +21,7 @@ export const projects: Project[] = [
     href: "https://getshrike.dev/",
     github: "https://github.com/getshrike/shrike",
     image: "/projects/shrike-live.webp",
-    wallpaper: "/wallpapers/timmo-tahoe-abstract.webp",
+    wallpaper: "/wallpapers/shrike-wallpaper.webp",
   },
   {
     slug: "stacknext",
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     href: "https://stacknext.space/",
     github: "https://github.com/marrrkkk/stacknext",
     image: "/projects/stacknext-live.webp",
-    wallpaper: "/wallpapers/stick-it-up-tahoe-abstract.webp",
+    wallpaper: "/wallpapers/stacknext-wallpaper.webp",
   },
   {
     slug: "requo",
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     href: "https://requo.app/",
     github: "https://github.com/marrrkkk/requo",
     image: "/projects/requo-light.webp",
-    wallpaper: "/wallpapers/minifolio-tahoe-abstract.webp",
+    wallpaper: "/wallpapers/requo-wallpaper.webp",
   },
   {
     slug: "philfacilities",
@@ -57,6 +57,6 @@ export const projects: Project[] = [
     href: "https://philapi.org/facilities",
     github: "https://github.com/marrrkkk/philfacilities",
     image: "/projects/philfacilities-live.webp",
-    wallpaper: "/wallpapers/ui-components-tahoe-abstract.webp",
+    wallpaper: "/wallpapers/philfacilities-wallpaper.webp",
   },
 ];
