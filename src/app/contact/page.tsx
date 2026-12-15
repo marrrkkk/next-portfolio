@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/ogimage.jpg?v=2",
+        url: "/ogimage-v2.jpg",
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "let's connect · mark louie alvarez",
     description: "let's talk about your next project.",
-    images: ["/ogimage.jpg?v=2"],
+    images: ["/ogimage-v2.jpg"],
     creator: "@marrrkkk__",
   },
 };
