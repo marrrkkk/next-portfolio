@@ -1,26 +1,262 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/*
+ * Design tokens. Component styling lives in Tailwind classes next to the
+ * markup; this file only holds tokens, base element styles, and the few
+ * effects that cannot be expressed as utilities (view transitions,
+ * keyframes, scrollbar hiding). See docs/shrike-1.8.0-analysis.md.
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-body: var(--body);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-hover: var(--hover);
+  --color-soft: var(--soft);
+  --color-dim: var(--dim);
+  --color-band: var(--band);
+  --color-live: var(--live);
+
+  /* Tech brand colours (hover states in components/home/tech-stack). */
+  --color-brand-ts: #3178c6;
+  --color-brand-js: #f7df1e;
+  --color-brand-node: #339933;
+  --color-brand-react: #61dafb;
+  --color-brand-python: #3776ab;
+  --color-brand-rust: #dea584;
+  --color-brand-postgres: #4169e1;
+  --color-brand-mongodb: #47a248;
+  --color-brand-git: #f05032;
+  --color-brand-claude: #d97757;
+  --color-brand-docker: #2496ed;
+  --color-brand-arch: #1793d1;
+
+  /* macOS window traffic lights (inline-link preview chrome). */
+  --color-window-red: #ff5f57;
+  --color-window-yellow: #febc2e;
+  --color-window-green: #28c840;
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-inter);
+  --font-serif: var(--font-instrument);
+  --font-hand: var(--font-architects);
+  --font-note: var(--font-caveat);
+
+  --animate-live: live-pulse 2.2s ease-out infinite;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --body: #404040;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --primary: #0a0a0a;
+  --primary-foreground: #fdfdfc;
+  --secondary: #f5f5f3;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f5f5f3;
+  --muted-foreground: #737373;
+  --destructive: #e7000b;
+  --border: #e5e5e5;
+  --input: #dcdcd9;
+  --ring: #a3a3a3;
+  --radius: 0.625rem;
+  --line: #e6e6e3;
+  --line-2: #dcdcd9;
+  --hover: #f5f5f3;
+  --soft: #a3a3a3;
+  --dim: #8a8a8a;
+  --band: rgb(0 0 0 / 0.02);
+  --live: #22c55e;
+  /* Footer dither blue, sampled from the hero/avatar halftone images. */
+  --dither: #1746d5;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0f0e0e;
+  --foreground: #ededed;
+  --body: #c4c4c4;
+  --card: #111111;
+  --popover: #111111;
+  --primary: #ededed;
+  --primary-foreground: #0a0a0a;
+  --secondary: #161616;
+  --secondary-foreground: #ededed;
+  --muted: #161616;
+  --muted-foreground: #8f8f8f;
+  --destructive: #ff6467;
+  --border: #272727;
+  --input: #2c2c2c;
+  --ring: #5f5f5f;
+  --line: #1e1e1e;
+  --line-2: #2c2c2c;
+  --hover: #161616;
+  --soft: #5f5f5f;
+  --dim: #767676;
+  --band: rgb(255 255 255 / 0.02);
+  --live: #22c55e;
+  --dither: #1746d5;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    /* Smooth scrolling is handled by Lenis (layout/smooth-scroll.tsx);
+       CSS smooth scrolling would fight its wheel animation. */
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Typography matched to adrianabelarde.com */
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    font-feature-settings: "cv11", "ss01";
+    font-optical-sizing: auto;
+    text-transform: lowercase;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  input,
+  textarea,
+  select {
+    text-transform: none;
+  }
+  button {
+    text-transform: lowercase;
+  }
+  ::placeholder {
+    text-transform: lowercase;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--foreground) 16%, transparent);
+    color: var(--foreground);
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  img {
+    user-select: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Lenis smooth-scroll rules (lenis/dist/lenis.css). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+/* Utility that cannot be composed inline at every call site. */
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ── Theme toggle circular reveal (JS-driven, see lib/theme/reveal.ts) ── */
+@property --reveal-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+  z-index: 9999;
+}
+html.theme-reveal::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(
+    circle at var(--reveal-x) var(--reveal-y),
+    #000 calc(var(--reveal-r) - var(--reveal-feather)),
+    transparent var(--reveal-r)
+  );
+  mask-image: radial-gradient(
+    circle at var(--reveal-x) var(--reveal-y),
+    #000 calc(var(--reveal-r) - var(--reveal-feather)),
+    transparent var(--reveal-r)
+  );
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 5px rgb(34 197 94 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
