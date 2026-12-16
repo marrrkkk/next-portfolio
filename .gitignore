@@ -42,3 +42,4 @@ next-env.d.ts
 
 # shrike dead-code cache (see docs/shrike-1.8.0-analysis.md)
 /.shrike/
+.shrike/

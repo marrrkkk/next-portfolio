@@ -1,0 +1,25 @@
+name: shrike
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  shrike:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save getshrike@1.9.0
+      - id: shrike
+        uses: getshrike/shrike/packages/action@v1.9.0
+        with:
+          mode: delta
+          base: origin/main
+          fail-on: never
+          max-items: "0"
+      - if: always()
+        run: echo "shrike count output = ${{ steps.shrike.outputs.count }}"
