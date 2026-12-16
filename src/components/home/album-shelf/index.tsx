@@ -21,7 +21,7 @@ import {
 import { Sleeve } from "@/components/home/album-shelf/sleeve";
 import { Spine } from "@/components/home/album-shelf/spine";
 import type { Album } from "@/lib/data/albums";
-import { reveal, revealDelay } from "@/lib/motion";
+import { reveal } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const RECORD_SELECTOR = "[data-album-shelf-record]";
@@ -112,7 +112,7 @@ export function AlbumShelf({
                 {...(useReveal
                   ? reveal({
                       y: 28,
-                      delay: revealDelay(index, 0.06, 0.36),
+                      delay: Math.min(index * 0.06, 0.36),
                       margin: "0px 0px -120px 0px",
                       amount: 0.3,
                     })
