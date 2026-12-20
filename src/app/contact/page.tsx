@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { Rise } from "@/components/shared/motion";
 import { SubPage } from "@/components/layout/subpage";
 import { person } from "@/lib/data/person";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Let's connect",
@@ -17,9 +18,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/ogimage-v2.jpg",
+        url: "/ogimage-v3.jpg",
+        secureUrl: `${SITE_URL}/ogimage-v3.jpg`,
         width: 1200,
-        height: 630,
+        height: 628,
         type: "image/jpeg",
         alt: "Mark Louie Alvarez: full stack developer from the philippines",
       },
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Let's connect · Mark Louie Alvarez",
     description: "Let's talk about your next project.",
-    images: ["/ogimage-v2.jpg"],
+    images: ["/ogimage-v3.jpg"],
     creator: "@marrrkkk__",
   },
 };

@@ -131,9 +131,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/ogimage-v2.jpg",
+        url: "/ogimage-v3.jpg",
+        secureUrl: `${SITE_URL}/ogimage-v3.jpg`,
         width: 1200,
-        height: 630,
+        height: 628,
         type: "image/jpeg",
         alt: `${person.name}: full stack developer from the philippines`,
       },
@@ -143,7 +144,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: person.description,
-    images: ["/ogimage-v2.jpg"],
+    images: ["/ogimage-v3.jpg"],
     creator: "@marrrkkk__",
   },
   robots: {
